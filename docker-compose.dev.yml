@@ -1,0 +1,44 @@
+version: '3.9'
+
+# Development-only: starts just the infrastructure (Postgres + Redis)
+# Run backend and frontend separately with hot-reload
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: jobflow-postgres-dev
+    environment:
+      POSTGRES_DB: jobflow
+      POSTGRES_USER: jobflow
+      POSTGRES_PASSWORD: jobflow_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jobflow -d jobflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: jobflow-redis-dev
+    command: redis-server --save 60 1
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_dev_data:/data
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: jobflow-mailhog
+    ports:
+      - "1025:1025"   # SMTP
+      - "8025:8025"   # Web UI
+    networks:
+      - default
+
+volumes:
+  postgres_dev_data:
+  redis_dev_data:

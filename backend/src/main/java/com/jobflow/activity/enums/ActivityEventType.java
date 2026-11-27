@@ -1,0 +1,13 @@
+package com.jobflow.activity.enums;
+
+public enum ActivityEventType {
+    APPLICATION_CREATED,
+    STATUS_CHANGED,
+    INTERVIEW_SCHEDULED,
+    INTERVIEW_UPDATED,
+    INTERVIEW_CANCELLED,
+    REMINDER_CREATED,
+    REMINDER_COMPLETED,
+    NOTE_ADDED,
+    RESUME_ASSOCIATED
+}

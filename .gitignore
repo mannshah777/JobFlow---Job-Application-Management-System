@@ -1,0 +1,39 @@
+# Git ignore — JobFlow monorepo
+
+# ── Environment & secrets ──────────────────────────────────────
+.env
+*.env.local
+*.env.production
+*.env.development
+
+# ── OS ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Backend (Maven / Java) ────────────────────────────────────
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+!backend/.mvn/wrapper/maven-wrapper.properties
+backend/*.log
+
+# ── Frontend (Node / Vite) ────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ── IDE ───────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/settings.json
+*.suo
+*.user
+
+# ── Docker ────────────────────────────────────────────────────
+uploads/
+
+# ── Logs ──────────────────────────────────────────────────────
+*.log
+logs/
