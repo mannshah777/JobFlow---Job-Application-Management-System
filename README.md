@@ -1,7 +1,6 @@
 <<<<<<< HEAD
 # JobFlow - Job Application Management System
 Developed a full-stack platform to manage job applications through a Kanban pipeline, with interview scheduling, reminders, resume versioning, activity tracking, analytics, and CSV export; implemented JWT-based authentication with refresh-token rotation and user-level access controls. 
-
 Technologies: Java 21, Spring Boot, PostgreSQL, Redis, React, TypeScript, Tailwind CSS, Docker.
 =======
 # JobFlow
